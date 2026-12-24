@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zoya Store — Premium Editing Apps</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    animation: {
+                        'blob-1': 'float1 18s ease-in-out infinite',
+                        'blob-2': 'float2 22s ease-in-out infinite',
+                        'blob-3': 'float3 20s ease-in-out infinite',
+                        'blob-4': 'float4 25s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float1: {
+                            '0%, 100%': { transform: 'translate(0px, 0px) scale(1)' },
+                            '33%': { transform: 'translate(60px, -80px) scale(1.15)' },
+                            '66%': { transform: 'translate(-40px, 40px) scale(0.95)' },
+                        },
+                        float2: {
+                            '0%, 100%': { transform: 'translate(0px, 0px) scale(1)' },
+                            '33%': { transform: 'translate(-70px, 60px) scale(1.1)' },
+                            '66%': { transform: 'translate(50px, -50px) scale(0.9)' },
+                        },
+                        float3: {
+                            '0%, 100%': { transform: 'translate(0px, 0px) scale(1)' },
+                            '50%': { transform: 'translate(80px, 70px) scale(1.2)' },
+                        },
+                        float4: {
+                            '0%, 100%': { transform: 'translate(0px, 0px) scale(1)' },
+                            '50%': { transform: 'translate(-60px, -70px) scale(1.1)' },
+                        },
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Deep Dark Mesh Background */
+        body {
+            background-color: #05070e;
+            color: #f8fafc;
+            overflow-x: hidden;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* Liquid Glass Panel (Frosted Glass + Specular Highlights) */
+        .liquid-glass {
+            background: linear-gradient(
+                135deg,
+                rgba(255, 255, 255, 0.09) 0%,
+                rgba(255, 255, 255, 0.03) 100%
+            );
+            backdrop-filter: blur(22px) saturate(160%);
+            -webkit-backdrop-filter: blur(22px) saturate(160%);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            box-shadow:
+                0 12px 32px rgba(0, 0, 0, 0.38),
+                inset 0 1px 0 0 rgba(255, 255, 255, 0.25),
+                inset 0 -1px 0 0 rgba(255, 255, 255, 0.04);
+        }
+
+        /* Category Filter Pills */
+        .glass-pill {
+            background: rgba(255, 255, 255, 0.06);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            transition: all 0.25s ease;
+        }
+
+        .glass-pill:hover {
+            background: rgba(255, 255, 255, 0.12);
+            border-color: rgba(255, 255, 255, 0.25);
+        }
+
+        .glass-pill.active {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0.09));
+            border-color: rgba(255, 255, 255, 0.42);
+            box-shadow:
+                0 4px 16px rgba(0, 0, 0, 0.25),
+                inset 0 1px 0 rgba(255, 255, 255, 0.35);
+            color: #ffffff;
+        }
+
+        /* WhatsApp CTA Button */
+        .wa-btn {
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.88), rgba(5, 150, 105, 0.95));
+            border: 1px solid rgba(255, 255, 255, 0.28);
+            box-shadow:
+                0 8px 20px rgba(16, 185, 129, 0.28),
+                inset 0 1px 0 rgba(255, 255, 255, 0.35);
+            transition: all 0.25s ease;
+        }
+
+        .wa-btn:hover {
+            filter: brightness(1.1);
+            box-shadow:
+                0 10px 26px rgba(16, 185, 129, 0.42),
+                inset 0 1px 0 rgba(255, 255, 255, 0.45);
+        }
+
+        /* Subtle grain/dot texture */
+        .noise-overlay {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 1;
+            opacity: 0.03;
+            background-image: radial-gradient(rgba(255, 255, 255, 0.8) 1px, transparent 0);
+            background-size: 24px 24px;
+        }
+
+        /* Medium Square App Folder Card */
+        .folder-card {
+            background: linear-gradient(
+                145deg,
+                rgba(255, 255, 255, 0.085) 0%,
+                rgba(255, 255, 255, 0.025) 100%
+            );
+            backdrop-filter: blur(22px) saturate(160%);
+            -webkit-backdrop-filter: blur(22px) saturate(160%);
+            border: 1px solid rgba(255, 255, 255, 0.13);
+            box-shadow:
+                0 12px 32px rgba(0, 0, 0, 0.36),
+                inset 0 1px 1px 0 rgba(255, 255, 255, 0.22);
+            transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+                        border-color 0.3s ease,
+                        box-shadow 0.3s ease,
+                        background 0.3s ease;
+        }
+
+        .folder-card:hover {
+            transform: translateY(-4px) scale(1.018);
+            border-color: var(--app-border-hover, rgba(255, 255, 255, 0.32));
+            box-shadow:
+                0 18px 42px rgba(0, 0, 0, 0.5),
+                0 0 28px var(--app-glow, rgba(56, 189, 248, 0.22)),
+                inset 0 1px 1px 0 rgba(255, 255, 255, 0.35);
+            background: linear-gradient(
+                145deg,
+                rgba(255, 255, 255, 0.12) 0%,
+                rgba(255, 255, 255, 0.035) 100%
+            );
+        }
+
+        .folder-card:active {
+            transform: scale(0.97);
+        }
+
+        /* Modal Backdrop & Bottom Sheet Animations */
+        #folder-modal {
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.28s ease;
+        }
+
+        #folder-modal.open {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        #modal-sheet {
+            transform: translateY(48px) scale(0.96);
+            opacity: 0;
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                        opacity 0.28s ease;
+        }
+
+        #folder-modal.open #modal-sheet {
+            transform: translateY(0) scale(1);
+            opacity: 1;
+        }
+
+        /* Hide scrollbars on horizontal filter nav */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="min-h-screen relative antialiased selection:bg-cyan-500/30 selection:text-cyan-100">
+
+    <!-- Animated Ambient Blurred Orbs -->
+    <div class="fixed inset-0 overflow-hidden pointer-events-none z-0">
+        <!-- Cyan Orb -->
+        <div class="absolute -top-24 -left-24 w-72 h-72 sm:w-96 sm:h-96 rounded-full bg-cyan-500/25 blur-[95px] animate-blob-1"></div>
+        <!-- Indigo Orb -->
+        <div class="absolute top-1/4 -right-24 w-80 h-80 sm:w-[440px] sm:h-[440px] rounded-full bg-indigo-600/25 blur-[110px] animate-blob-2"></div>
+        <!-- Violet Orb -->
+        <div class="absolute bottom-12 left-1/4 w-72 h-72 sm:w-96 sm:h-96 rounded-full bg-violet-600/25 blur-[100px] animate-blob-3"></div>
+        <!-- Fuchsia Orb -->
+        <div class="absolute -bottom-24 right-1/4 w-64 h-64 sm:w-80 sm:h-80 rounded-full bg-fuchsia-500/20 blur-[95px] animate-blob-4"></div>
+    </div>
+
+    <div class="noise-overlay"></div>
+
+    <!-- Main Container -->
+    <div class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 pb-16 pt-4 sm:pt-6">
+
+        <!-- Sticky Rounded Liquid Glass Navbar -->
+        <header class="sticky top-3 z-40 liquid-glass rounded-full px-4 sm:px-6 py-3 flex items-center justify-between mb-8 sm:mb-10">
+            <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-full bg-gradient-to-br from-cyan-400 via-indigo-500 to-fuchsia-500 p-[1.5px] shadow-lg shadow-indigo-500/20">
+                    <div class="w-full h-full rounded-full bg-slate-950/80 backdrop-blur-md flex items-center justify-center">
+                        <svg class="w-4 h-4 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+                            <path d="M2 17l10 5 10-5"/>
+                            <path d="M2 12l10 5 10-5"/>
+                        </svg>
+                    </div>
+                </div>
+                <div>
+                    <span class="font-bold text-sm sm:text-base tracking-tight text-white block leading-tight">Zoya Store</span>
+                    <span class="text-[10px] sm:text-xs text-slate-300/80 block leading-tight">Digital Apps &amp; Premium</span>
+                </div>
+            </div>
+
+            <!-- Live Pulsing Status Badge -->
+            <div class="flex items-center gap-2 rounded-full bg-emerald-500/15 border border-emerald-400/25 px-3 py-1.5 backdrop-blur-md">
+                <span class="relative flex h-2 w-2">
+                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                    <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-400"></span>
+                </span>
+                <span class="text-[11px] sm:text-xs font-medium text-emerald-200 whitespace-nowrap">Online • Fast Respon</span>
+            </div>
+        </header>
+
+        <!-- Hero Section -->
+        <section class="text-center max-w-2xl mx-auto mb-8 sm:mb-10 px-2">
+            <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/5 border border-white/15 text-[11px] sm:text-xs font-medium text-cyan-200 mb-4 backdrop-blur-md">
+                <svg class="w-3.5 h-3.5 text-cyan-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+                </svg>
+                Order Instan via WhatsApp
+            </div>
+
+            <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-transparent bg-clip-text bg-gradient-to-b from-white via-white to-slate-300/80 mb-3 leading-tight">
+                Zoya Store
+            </h1>
+            <p class="text-sm sm:text-base text-slate-300/85 font-normal leading-relaxed">
+                Aplikasi Editing &amp; Premium Terpercaya.<br class="hidden sm:inline">
+                Pilih folder aplikasi, tentukan paket, dan langsung order otomatis via WhatsApp.
+            </p>
+        </section>
+
+        <!-- Category Filter Pills -->
+        <nav aria-label="Filter Kategori" class="flex items-center justify-center gap-2 sm:gap-3 mb-8 overflow-x-auto no-scrollbar py-1">
+            <button type="button" data-filter="all" class="filter-btn glass-pill active px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium text-slate-200 whitespace-nowrap cursor-pointer">
+                Semua (4)
+            </button>
+            <button type="button" data-filter="Editing" class="filter-btn glass-pill px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium text-slate-300 whitespace-nowrap cursor-pointer">
+                Editing
+            </button>
+            <button type="button" data-filter="Beauty & AI" class="filter-btn glass-pill px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium text-slate-300 whitespace-nowrap cursor-pointer">
+                Beauty &amp; AI
+            </button>
+        </nav>
+
+        <!-- Product Grid: Medium Square Cards (2 columns mobile, 4 columns desktop) -->
+        <main id="folder-grid" class="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 mb-12">
+            <!-- Rendered dynamically via JavaScript -->
+        </main>
+
+        <!-- Liquid Glass Footer -->
+        <footer class="liquid-glass rounded-3xl p-6 sm:p-8 text-center flex flex-col sm:flex-row items-center justify-between gap-5">
+            <div class="text-center sm:text-left">
+                <h2 class="text-base sm:text-lg font-semibold text-white mb-1">Butuh bantuan atau tanya stok?</h2>
+                <p class="text-xs sm:text-sm text-slate-300/80">Admin Zoya Store siap membantu kamu setiap hari.</p>
+            </div>
+
+            <a href="https://wa.me/6285165280232?text=Halo%20Zoya%20Store%2C%20saya%20ingin%20bertanya%20mengenai%20produk%20yang%20tersedia."
+               target="_blank"
+               rel="noopener noreferrer"
+               class="wa-btn w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 py-3 rounded-full text-sm font-semibold text-white cursor-pointer">
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+                    <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.46 0 .09 5.37.09 11.97c0 2.11.55 4.17 1.6 5.98L0 24l6.2-1.62a11.93 11.93 0 0 0 5.86 1.5h.01c6.6 0 11.97-5.37 11.97-11.97 0-3.2-1.25-6.2-3.52-8.43zm-8.46 18.37h-.01a9.9 9.9 0 0 1-5.05-1.38l-.36-.22-3.68.96.98-3.59-.24-.37a9.9 9.9 0 0 1-1.52-5.28c0-5.47 4.45-9.92 9.92-9.92 2.65 0 5.14 1.03 7.01 2.91a9.86 9.86 0 0 1 2.9 7.01c0 5.47-4.45 9.92-9.91 9.92zm5.44-7.43c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51-.17-.01-.37-.01-.57-.01-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35z"/>
+                </svg>
+                Chat WhatsApp
+            </a>
+        </footer>
+
+        <p class="text-center text-[11px] text-slate-400/70 mt-6">
+            &copy; 2026 Zoya Store. All rights reserved.
+        </p>
+    </div>
+
+    <!-- Liquid Glass Modal / Bottom Sheet -->
+    <div id="folder-modal" class="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-6 bg-black/65 backdrop-blur-md">
+        <div id="modal-backdrop" class="absolute inset-0 cursor-pointer"></div>
+
+        <div id="modal-sheet"
+             class="relative z-10 w-full max-w-lg liquid-glass rounded-t-[2rem] sm:rounded-[2rem] p-5 sm:p-7 border-t sm:border border-white/20 shadow-2xl overflow-hidden">
+            <div id="modal-accent-glow" class="absolute -top-24 -right-24 w-64 h-64 rounded-full blur-[80px] opacity-35 pointer-events-none"></div>
+            <div class="w-12 h-1.5 rounded-full bg-white/20 mx-auto mb-5 sm:hidden"></div>
+
+            <div class="relative flex items-center justify-between gap-4 mb-6">
+                <div class="flex items-center gap-3.5">
+                    <div id="modal-icon-wrapper" class="w-14 h-14 rounded-2xl overflow-hidden shadow-lg border border-white/20 shrink-0 flex items-center justify-center"></div>
+                    <div>
+                        <span id="modal-badge" class="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-semibold border mb-1"></span>
+                        <h2 id="modal-title" class="text-xl sm:text-2xl font-extrabold text-white tracking-tight leading-tight"></h2>
+                        <p id="modal-subtitle" class="text-xs text-slate-300/80"></p>
+                    </div>
+                </div>
+
+                <button id="modal-close"
+                        type="button"
+                        aria-label="Tutup folder"
+                        class="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 flex items-center justify-center text-white transition-colors cursor-pointer shrink-0">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M18 6 6 18"/>
+                        <path d="m6 6 12 12"/>
+                    </svg>
+                </button>
+            </div>
+
+            <div id="modal-packages" class="relative flex flex-col gap-3 mb-4"></div>
+
+            <p class="relative text-center text-[11px] text-slate-400/80 pt-2">
+                Klik tombol Pesan untuk langsung menuju chat WhatsApp otomatis.
+            </p>
+        </div>
+    </div>
+
+    <script>
+        const WA_NUMBER = "6285165280232";
+
+        // Data produk menggunakan nama file gambar asli yang ada di Folder web kamu
+        const appFolders = [
+            {
+                id: "alight-motion",
+                name: "Alight Motion",
+                subtitle: "Video & Motion Graphics",
+                category: "Editing",
+                startPrice: "6.000",
+                optionLabel: "1 Pilihan",
+                localImage: "ad8b2cf5e7b44514ab71b9fd9666ec16.jpg",
+                initials: "AM",
+                fallbackBg: "131c36",
+                fallbackText: "00f59b",
+                theme: {
+                    glow: "rgba(0, 245, 155, 0.28)",
+                    borderHover: "rgba(0, 245, 155, 0.55)",
+                    accentHex: "#00f59b",
+                    badgeClass: "bg-emerald-400/15 text-emerald-200 border-emerald-300/30",
+                    priceClass: "text-emerald-300",
+                    btnStyle: "background: linear-gradient(135deg, rgba(0, 245, 155, 0.88), rgba(5, 150, 105, 0.94)); color: #042f2e; box-shadow: 0 8px 20px rgba(0, 245, 155, 0.25);",
+                    iconBg: "bg-[#131c36]"
+                },
+                packages: [
+                    {
+                        name: "Am prem prvt 1y",
+                        price: "6.000",
+                        desc: "Alight Motion Premium Private • Aktif 1 Tahun",
+                        tag: "Best Seller"
+                    }
+                ]
+            },
+            {
+                id: "capcut-pro",
+                name: "CapCut Pro",
+                subtitle: "Video Editing Suite",
+                category: "Editing",
+                startPrice: "8.500",
+                optionLabel: "2 Pilihan",
+                localImage: "907c533d425fb60575e08b641758c19d.jpg",
+                initials: "CC",
+                fallbackBg: "e4e4e7",
+                fallbackText: "09090b",
+                theme: {
+                    glow: "rgba(255, 255, 255, 0.24)",
+                    borderHover: "rgba(255, 255, 255, 0.55)",
+                    accentHex: "#e4e4e7",
+                    badgeClass: "bg-zinc-200/15 text-zinc-100 border-zinc-200/35",
+                    priceClass: "text-zinc-200",
+                    btnStyle: "background: linear-gradient(135deg, rgba(244, 244, 245, 0.94), rgba(161, 161, 170, 0.94)); color: #09090b; box-shadow: 0 8px 20px rgba(255, 255, 255, 0.18);",
+                    iconBg: "bg-white"
+                },
+                packages: [
+                    {
+                        name: "CapCut Pro 7d",
+                        price: "8.500",
+                        desc: "Akses Fitur Pro • Durasi 7 Hari",
+                        tag: "Coba Hemat"
+                    },
+                    {
+                        name: "CapCut Pro 30d",
+                        price: "28.000",
+                        desc: "Akses Fitur Pro • Durasi 30 Hari (1 Bulan)",
+                        tag: "Popular • Hemat"
+                    }
+                ]
+            },
+            {
+                id: "wink-vip",
+                name: "Wink VIP",
+                subtitle: "AI Video Retouch & HD",
+                category: "Beauty & AI",
+                startPrice: "6.500",
+                optionLabel: "1 Pilihan",
+                localImage: "e52547ffd8d39f876386429331e7da38.jpg",
+                initials: "WK",
+                fallbackBg: "050505",
+                fallbackText: "818cf8",
+                theme: {
+                    glow: "rgba(129, 140, 248, 0.30)",
+                    borderHover: "rgba(165, 180, 252, 0.55)",
+                    accentHex: "#818cf8",
+                    badgeClass: "bg-indigo-400/15 text-indigo-200 border-indigo-300/35",
+                    priceClass: "text-indigo-300",
+                    btnStyle: "background: linear-gradient(135deg, rgba(129, 140, 248, 0.92), rgba(99, 102, 241, 0.96)); color: #ffffff; box-shadow: 0 8px 20px rgba(129, 140, 248, 0.28);",
+                    iconBg: "bg-[#050505]"
+                },
+                packages: [
+                    {
+                        name: "Wink VIP 7d",
+                        price: "6.500",
+                        desc: "Wink VIP HD & AI Retouch • Durasi 7 Hari",
+                        tag: "AI Enhancer"
+                    }
+                ]
+            },
+            {
+                id: "meitu-vip",
+                name: "Meitu VIP",
+                subtitle: "Beauty Camera & Editor",
+                category: "Beauty & AI",
+                startPrice: "5.500",
+                optionLabel: "1 Pilihan",
+                localImage: "e24060900000ecb5c923762448f99fd42.jpg",
+                initials: "MT",
+                fallbackBg: "ff2e7a",
+                fallbackText: "ffffff",
+                theme: {
+                    glow: "rgba(255, 46, 122, 0.30)",
+                    borderHover: "rgba(255, 107, 107, 0.58)",
+                    accentHex: "#ff2e7a",
+                    badgeClass: "bg-rose-400/15 text-rose-200 border-rose-300/35",
+                    priceClass: "text-rose-300",
+                    btnStyle: "background: linear-gradient(135deg, rgba(255, 46, 122, 0.92), rgba(255, 107, 107, 0.92)); color: #ffffff; box-shadow: 0 8px 20px rgba(255, 46, 122, 0.28);",
+                    iconBg: "bg-gradient-to-br from-[#ff2e7a] to-[#ff6b6b]"
+                },
+                packages: [
+                    {
+                        name: "Meitu VIP 7d",
+                        price: "5.500",
+                        desc: "Meitu VIP Beauty Filter & AI • Durasi 7 Hari",
+                        tag: "Paling Terjangkau"
+                    }
+                ]
+            }
+        ];
+
+        function getWhatsAppUrl(productName, productPrice) {
+            const message = `Halo Zoya Store, saya ingin memesan ${productName} seharga Rp ${productPrice}.`;
+            return `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(message)}`;
+        }
+
+        // Menggunakan file gambar lokal dengan fallback placeholder rapi untuk pratinjau sandbox
+        function getAppIconHtml(folder) {
+            const fallbackUrl = `https://placehold.co/128x128/${folder.fallbackBg}/${folder.fallbackText}?text=${encodeURIComponent(folder.initials)}`;
+            return `<img src="${folder.localImage}" alt="${folder.name}" class="w-full h-full object-cover" onerror="this.onerror=null; this.src='${fallbackUrl}';">`;
+        }
+
+        function renderFolders(filter = "all") {
+            const grid = document.getElementById("folder-grid");
+            const filtered = filter === "all"
+                ? appFolders
+                : appFolders.filter(item => item.category === filter);
+
+            grid.innerHTML = filtered.map(folder => `
+                <button type="button"
+                        data-folder-id="${folder.id}"
+                        style="--app-glow: ${folder.theme.glow}; --app-border-hover: ${folder.theme.borderHover};"
+                        class="folder-card text-left w-full aspect-square rounded-2xl sm:rounded-3xl p-4 sm:p-5 flex flex-col justify-between group cursor-pointer">
+                    <div>
+                        <div class="flex items-start justify-between gap-2 mb-3">
+                            <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl overflow-hidden border border-white/20 shadow-md ${folder.theme.iconBg} shrink-0 transition-transform duration-300 group-hover:scale-105">
+                                ${getAppIconHtml(folder)}
+                            </div>
+                            <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[9px] sm:text-[10px] font-semibold border backdrop-blur-md whitespace-nowrap ${folder.theme.badgeClass}">
+                                ${folder.optionLabel}
+                            </span>
+                        </div>
+
+                        <h3 class="text-sm sm:text-base font-extrabold text-white tracking-tight leading-snug line-clamp-1 mb-0.5">
+                            ${folder.name}
+                        </h3>
+                        <p class="text-[10px] sm:text-[11px] text-slate-300/80 line-clamp-1">
+                            ${folder.subtitle}
+                        </p>
+                    </div>
+
+                    <div class="flex items-end justify-between pt-2.5 border-t border-white/10">
+                        <div>
+                            <span class="text-[9px] uppercase tracking-wider text-slate-400 block leading-none mb-1">Mulai</span>
+                            <span class="text-sm sm:text-base font-extrabold text-white leading-none">
+                                <span class="text-[10px] font-semibold ${folder.theme.priceClass} mr-0.5">Rp</span>${folder.startPrice}
+                            </span>
+                        </div>
+
+                        <span class="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-white/10 border border-white/15 group-hover:bg-white/20 flex items-center justify-center text-white transition-all shrink-0">
+                            <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 transition-transform duration-200 group-hover:translate-x-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="m9 18 6-6-6-6"/>
+                            </svg>
+                        </span>
+                    </div>
+                </button>
+            `).join("");
+
+            document.querySelectorAll(".folder-card").forEach(card => {
+                card.addEventListener("click", () => openFolderModal(card.dataset.folderId));
+            });
+        }
+
+        const modal = document.getElementById("folder-modal");
+        const modalBackdrop = document.getElementById("modal-backdrop");
+        const modalClose = document.getElementById("modal-close");
+
+        function openFolderModal(folderId) {
+            const folder = appFolders.find(item => item.id === folderId);
+            if (!folder) return;
+
+            document.getElementById("modal-accent-glow").style.backgroundColor = folder.theme.accentHex;
+            document.getElementById("modal-icon-wrapper").innerHTML = getAppIconHtml(folder);
+            document.getElementById("modal-badge").className = `inline-block px-2.5 py-0.5 rounded-full text-[10px] font-semibold border mb-1 ${folder.theme.badgeClass}`;
+            document.getElementById("modal-badge").textContent = folder.optionLabel;
+            document.getElementById("modal-title").textContent = folder.name;
+            document.getElementById("modal-subtitle").textContent = folder.subtitle;
+
+            document.getElementById("modal-packages").innerHTML = folder.packages.map(pkg => {
+                const waUrl = getWhatsAppUrl(pkg.name, pkg.price);
+                return `
+                    <a href="${waUrl}"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="group flex items-center justify-between gap-4 p-4 rounded-2xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/12 hover:border-white/30 transition-all no-underline cursor-pointer">
+                        <div class="min-w-0">
+                            <div class="flex items-center gap-2 mb-1 flex-wrap">
+                                <span class="text-sm sm:text-base font-bold text-white">${pkg.name}</span>
+                                <span class="px-2 py-0.5 rounded-full text-[10px] font-medium border ${folder.theme.badgeClass}">
+                                    ${pkg.tag}
+                                </span>
+                            </div>
+                            <p class="text-[11px] sm:text-xs text-slate-300/80 mb-2">${pkg.desc}</p>
+                            <span class="text-base sm:text-lg font-extrabold text-white">
+                                <span class="text-xs font-semibold ${folder.theme.priceClass} mr-0.5">Rp</span>${pkg.price}
+                            </span>
+                        </div>
+
+                        <span style="${folder.theme.btnStyle}"
+                              class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full text-xs font-bold shrink-0 transition-transform duration-200 group-hover:scale-105">
+                            <span>Pesan</span>
+                            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M5 12h14"/>
+                                <path d="m12 5 7 7-7 7"/>
+                            </svg>
+                        </span>
+                    </a>
+                `;
+            }).join("");
+
+            modal.classList.add("open");
+            document.body.style.overflow = "hidden";
+        }
+
+        function closeFolderModal() {
+            modal.classList.remove("open");
+            document.body.style.overflow = "";
+        }
+
+        modalBackdrop.addEventListener("click", closeFolderModal);
+        modalClose.addEventListener("click", closeFolderModal);
+        document.addEventListener("keydown", e => {
+            if (e.key === "Escape") closeFolderModal();
+        });
+
+        document.querySelectorAll(".filter-btn").forEach(btn => {
+            btn.addEventListener("click", () => {
+                document.querySelectorAll(".filter-btn").forEach(b => {
+                    b.classList.remove("active");
+                    b.classList.add("text-slate-300");
+                });
+                btn.classList.add("active");
+                btn.classList.remove("text-slate-300");
+                renderFolders(btn.dataset.filter);
+            });
+        });
+
+        renderFolders("all");
+    </script>
+</body>
+</html>
