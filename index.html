@@ -410,69 +410,177 @@
                         price: "28.000",
                         desc: "Akses Fitur Pro • Durasi 30 Hari (1 Bulan)",
                         tag: "Popular • Hemat"
-                    }
-                ]
-            },
+const appFolders = [
+    {
+        id: "alight-motion",
+        name: "Alight Motion",
+        subtitle: "Video & Motion Graphics",
+        category: "Editing",
+        startPrice: "6.000",
+        optionLabel: "1 Pilihan",
+        localImage: "ad8b2cf5e7b44514ab71b9fd9666ec16.jpg",
+        theme: {
+            glow: "rgba(0, 245, 155, 0.28)",
+            borderHover: "rgba(0, 245, 155, 0.55)",
+            accentHex: "#00f59b",
+            badgeClass: "bg-emerald-400/15 text-emerald-200 border-emerald-300/30",
+            priceClass: "text-emerald-300",
+            btnStyle: "background: linear-gradient(135deg, rgba(0, 245, 155, 0.85), rgba(5, 150, 105, 0.92)); box-shadow: 0 8px 20px rgba(0, 245, 155, 0.25);",
+            iconBg: "bg-[#111c33]"
+        },
+        packages: [
             {
-                id: "wink-vip",
-                name: "Wink VIP",
-                subtitle: "AI Video Retouch & HD",
-                category: "Beauty & AI",
-                startPrice: "6.500",
-                optionLabel: "1 Pilihan",
-                localImage: "e52547ffd8d39f876386429331e7da38.jpg",
-                initials: "WK",
-                fallbackBg: "050505",
-                fallbackText: "818cf8",
-                theme: {
-                    glow: "rgba(129, 140, 248, 0.30)",
-                    borderHover: "rgba(165, 180, 252, 0.55)",
-                    accentHex: "#818cf8",
-                    badgeClass: "bg-indigo-400/15 text-indigo-200 border-indigo-300/35",
-                    priceClass: "text-indigo-300",
-                    btnStyle: "background: linear-gradient(135deg, rgba(129, 140, 248, 0.92), rgba(99, 102, 241, 0.96)); color: #ffffff; box-shadow: 0 8px 20px rgba(129, 140, 248, 0.28);",
-                    iconBg: "bg-[#050505]"
-                },
-                packages: [
-                    {
-                        name: "Wink VIP 7d",
-                        price: "6.500",
-                        desc: "Wink VIP HD & AI Retouch • Durasi 7 Hari",
-                        tag: "AI Enhancer"
-                    }
-                ]
-            },
-            {
-                id: "meitu-vip",
-                name: "Meitu VIP",
-                subtitle: "Beauty Camera & Editor",
-                category: "Beauty & AI",
-                startPrice: "5.500",
-                optionLabel: "1 Pilihan",
-                localImage: "e2406090000ecb5c923762448f99fd42.jpg",
-                initials: "MT",
-                fallbackBg: "ff2e7a",
-                fallbackText: "ffffff",
-                theme: {
-                    glow: "rgba(255, 46, 122, 0.30)",
-                    borderHover: "rgba(255, 107, 107, 0.58)",
-                    accentHex: "#ff2e7a",
-                    badgeClass: "bg-rose-400/15 text-rose-200 border-rose-300/35",
-                    priceClass: "text-rose-300",
-                    btnStyle: "background: linear-gradient(135deg, rgba(255, 46, 122, 0.92), rgba(255, 107, 107, 0.92)); color: #ffffff; box-shadow: 0 8px 20px rgba(255, 46, 122, 0.28);",
-                    iconBg: "bg-gradient-to-br from-[#ff2e7a] to-[#ff6b6b]"
-                },
-                packages: [
-                    {
-                        name: "Meitu VIP 7d",
-                        price: "5.500",
-                        desc: "Meitu VIP Beauty Filter & AI • Durasi 7 Hari",
-                        tag: "Paling Terjangkau"
-                    }
-                ]
+                name: "Am prem prvt 1y",
+                price: "6.000",
+                desc: "Alight Motion Premium Private • Aktif 1 Tahun",
+                tag: "Best Seller"
             }
-        ];
-        {
+        ]
+    },
+    {
+        id: "capcut-pro",
+        name: "CapCut Pro",
+        subtitle: "Video Editing Suite",
+        category: "Editing",
+        startPrice: "8.500",
+        optionLabel: "2 Pilihan",
+        localImage: "907c533d425fb60575e08b641758c19d.jpg",
+        theme: {
+            glow: "rgba(255, 255, 255, 0.24)",
+            borderHover: "rgba(255, 255, 255, 0.55)",
+            accentHex: "#e4e4e7",
+            badgeClass: "bg-zinc-200/15 text-zinc-100 border-zinc-200/35",
+            priceClass: "text-zinc-200",
+            btnStyle: "background: linear-gradient(135deg, rgba(244, 244, 245, 0.92), rgba(161, 161, 170, 0.92)); color: #09090b; box-shadow: 0 8px 20px rgba(255, 255, 255, 0.18);",
+            iconBg: "bg-white"
+        },
+        packages: [
+            {
+                name: "CapCut Pro 7d",
+                price: "8.500",
+                desc: "Akses Fitur Pro • Durasi 7 Hari",
+                tag: "Coba Hemat"
+            },
+            {
+                name: "CapCut Pro 30d",
+                price: "28.000",
+                desc: "Akses Fitur Pro • Durasi 30 Hari (1 Bulan)",
+                tag: "Popular • Hemat"
+            }
+        ]
+    },
+    {
+        id: "wink-vip",
+        name: "Wink VIP",
+        subtitle: "AI Video Retouch & HD",
+        category: "Beauty & AI",
+        startPrice: "6.500",
+        optionLabel: "1 Pilihan",
+        localImage: "e52547ffd8d39f876386429331e7da38.jpg",
+        theme: {
+            glow: "rgba(129, 140, 248, 0.30)",
+            borderHover: "rgba(165, 180, 252, 0.55)",
+            accentHex: "#818cf8",
+            badgeClass: "bg-indigo-400/15 text-indigo-200 border-indigo-300/35",
+            priceClass: "text-indigo-300",
+            btnStyle: "background: linear-gradient(135deg, rgba(129, 140, 248, 0.9), rgba(99, 102, 241, 0.95)); box-shadow: 0 8px 20px rgba(129, 140, 248, 0.28);",
+            iconBg: "bg-[#050505]"
+        },
+        packages: [
+            {
+                name: "Wink VIP 7d",
+                price: "6.500",
+                desc: "Wink VIP HD & AI Retouch • Durasi 7 Hari",
+                tag: "AI Enhancer"
+            }
+        ]
+    },
+    {
+        id: "meitu-vip",
+        name: "Meitu VIP",
+        subtitle: "Beauty Camera & Editor",
+        category: "Beauty & AI",
+        startPrice: "5.500",
+        optionLabel: "1 Pilihan",
+        localImage: "e24060900000ecb5c923762448f99fd42.jpg",
+        theme: {
+            glow: "rgba(255, 46, 122, 0.30)",
+            borderHover: "rgba(255, 107, 107, 0.58)",
+            accentHex: "#ff2e7a",
+            badgeClass: "bg-rose-400/15 text-rose-200 border-rose-300/35",
+            priceClass: "text-rose-300",
+            btnStyle: "background: linear-gradient(135deg, rgba(255, 46, 122, 0.92), rgba(255, 107, 107, 0.92)); box-shadow: 0 8px 20px rgba(255, 46, 122, 0.28);",
+            iconBg: "bg-gradient-to-br from-[#ff2e7a] to-[#ff6b6b]"
+        },
+        packages: [
+            {
+                name: "Meitu VIP 7d",
+                price: "5.500",
+                desc: "Meitu VIP Beauty Filter & AI • Durasi 7 Hari",
+                tag: "Paling Terjangkau"
+            }
+        ]
+    },
+    {
+        id: "youtube",
+        name: "YouTube",
+        subtitle: "Ad-Free Streaming & Background",
+        category: "Streaming",
+        startPrice: "2.500",
+        optionLabel: "2 Pilihan",
+        localImage: "eaba0188155ff5bd1f917275015b313c.jpg",
+        theme: {
+            glow: "rgba(239, 68, 68, 0.30)",
+            borderHover: "rgba(248, 113, 113, 0.58)",
+            accentHex: "#ef4444",
+            badgeClass: "bg-red-500/15 text-red-200 border-red-400/35",
+            priceClass: "text-red-300",
+            btnStyle: "background: linear-gradient(135deg, rgba(239, 68, 68, 0.92), rgba(185, 28, 28, 0.95)); box-shadow: 0 8px 20px rgba(239, 68, 68, 0.28);",
+            iconBg: "bg-[#1a0b0b]"
+        },
+        packages: [
+            {
+                name: "YouTube 1b via invite",
+                price: "2.500",
+                desc: "YouTube Premium 1 Bulan • Via Invite",
+                tag: "Hemat"
+            },
+            {
+                name: "YouTube 1b via login",
+                price: "5.000",
+                desc: "YouTube Premium 1 Bulan • Via Login",
+                tag: "Full Akses"
+            }
+        ]
+    },
+    {
+        id: "canva",
+        name: "Canva",
+        subtitle: "Design, Poster & Templates",
+        category: "Editing",
+        startPrice: "4.500",
+        optionLabel: "1 Pilihan",
+        localImage: "b224bcfb58a1861dee8afc847a5d657d.jpg",
+        theme: {
+            glow: "rgba(34, 211, 238, 0.28)",
+            borderHover: "rgba(129, 140, 248, 0.58)",
+            accentHex: "#22d3ee",
+            badgeClass: "bg-cyan-400/15 text-cyan-200 border-cyan-300/35",
+            priceClass: "text-cyan-300",
+            btnStyle: "background: linear-gradient(135deg, rgba(34, 211, 238, 0.9), rgba(99, 102, 241, 0.95)); box-shadow: 0 8px 20px rgba(34, 211, 238, 0.25);",
+            iconBg: "bg-[#0d1b2a]"
+        },
+        packages: [
+            {
+                name: "Canva 1b via invite",
+                price: "4.500",
+                desc: "Canva Pro 1 Bulan • Via Invite",
+                tag: "Populer"
+            }
+        ]
+    }
+];
+
                 id: "youtube",
                 name: "YouTube",
                 subtitle: "Ad-Free Streaming & Background",
